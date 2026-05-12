@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Art History — FFCC Terms Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --border: #e8e3da;
+    --border-strong: #c8c0b0;
+    --text: #1a1714;
+    --text-muted: #6b6460;
+    --text-hint: #a09890;
+    --accent: #2d5a3d;
+    --accent-light: #eaf2ed;
+    --danger: #8b2e2e;
+    --danger-light: #f9ecec;
+    --tag-form: #2c4a7c; --tag-form-bg: #eef2fa;
+    --tag-fn: #5a3570; --tag-fn-bg: #f4eef9;
+    --tag-con: #7a4a10; --tag-con-bg: #fdf3e7;
+    --tag-ctx: #1a5c4a; --tag-ctx-bg: #e8f5f0;
+    --tag-med: #3d3d3d; --tag-med-bg: #f0f0f0;
+    --tag-arch: #6b3a2a; --tag-arch-bg: #fdf0eb;
+    --tag-church: #2a4a6b; --tag-church-bg: #eaf0fc;
+    --tag-greek: #5c2a6b; --tag-greek-bg: #f5eafc;
+    --tag-mosque: #1a5c3a; --tag-mosque-bg: #e8f5ec;
+    --tag-window: #4a4a1a; --tag-window-bg: #f5f5e8;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  header h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+
+  header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 0.6rem;
+  }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .filter-btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .filter-btn.active {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+
+  .mode-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+
+  .mode-btn {
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 8px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mode-btn.active {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+
+  .start-btn {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 32px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .start-btn:hover { opacity: 0.88; }
+
+  .progress-track {
+    background: var(--border);
+    border-radius: 99px;
+    height: 4px;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-fill {
+    background: var(--accent);
+    height: 4px;
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-meta span {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .end-btn {
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 5px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--border-strong); }
+
+  .card-static { cursor: default; }
+  .card-static:hover { border-color: var(--border); }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .tag-Form { background: var(--tag-form-bg); color: var(--tag-form); }
+  .tag-Function { background: var(--tag-fn-bg); color: var(--tag-fn); }
+  .tag-Content { background: var(--tag-con-bg); color: var(--tag-con); }
+  .tag-Context { background: var(--tag-ctx-bg); color: var(--tag-ctx); }
+  .tag-Medium { background: var(--tag-med-bg); color: var(--tag-med); }
+  .tag-Architecture { background: var(--tag-arch-bg); color: var(--tag-arch); }
+  .tag-Church { background: var(--tag-church-bg); color: var(--tag-church); }
+  .tag-Greek-Pottery { background: var(--tag-greek-bg); color: var(--tag-greek); }
+  .tag-Mosque { background: var(--tag-mosque-bg); color: var(--tag-mosque); }
+  .tag-Windows { background: var(--tag-window-bg); color: var(--tag-window); }
+
+  .card-prompt {
+    font-size: 12px;
+    color: var(--text-hint);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-term {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .card-def {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .card-hint {
+    font-size: 12px;
+    color: var(--text-hint);
+    margin-top: 1rem;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 480px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+
+  .opt-btn {
+    font-family: var(--sans);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.45;
+    transition: background 0.12s, border-color 0.12s;
+  }
+
+  .opt-btn:hover:not(:disabled) { background: var(--bg); }
+
+  .opt-btn.correct {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .opt-btn.wrong {
+    background: var(--danger-light);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  .opt-btn.reveal {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .fc-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .fc-btn {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .fc-btn.got-it {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .next-area {
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .next-btn {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 28px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .next-btn:hover { opacity: 0.88; }
+
+  .results {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+
+  .results-score {
+    font-family: var(--serif);
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+
+  .results-label {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+  }
+
+  .results-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .results-btns button {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+  }
+
+  .btn-filled {
+    background: var(--accent);
+    border: none;
+    color: #fff;
+  }
+
+  .btn-filled:hover, .btn-outline:hover { opacity: 0.8; }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <h1>AP Art History</h1>
+    <p>FFCC Terms — Form · Function · Content · Context · Medium</p>
+  </header>
+
+  <!-- SETUP -->
+  <div id="setup-screen">
+    <div style="margin-bottom:1.5rem;">
+      <div class="section-label">Filter by category</div>
+      <div class="filter-row" id="filter-row"></div>
+    </div>
+    <div style="margin-bottom:2rem;">
+      <div class="section-label">Quiz mode</div>
+      <div class="mode-row">
+        <button class="mode-btn active" onclick="setMode('mc')" id="mode-mc">Multiple choice</button>
+        <button class="mode-btn" onclick="setMode('fc')" id="mode-fc">Flashcards</button>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startQuiz()">Start quiz →</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-screen" class="hidden">
+    <div class="quiz-meta">
+      <span id="q-counter"></span>
+      <span id="score-display"></span>
+      <button class="end-btn" onclick="endQuiz()">End</button>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+
+    <!-- Flashcard -->
+    <div class="card" id="fc-card" onclick="flipCard()">
+      <span class="tag" id="fc-tag"></span>
+      <div class="card-term" id="fc-front"></div>
+      <div class="card-def hidden" id="fc-back"></div>
+      <div class="card-hint" id="fc-hint">tap to reveal definition</div>
+    </div>
+    <div class="fc-controls hidden" id="fc-controls">
+      <button class="fc-btn" onclick="fcAnswer(false)">Still learning</button>
+      <button class="fc-btn got-it" onclick="fcAnswer(true)">Got it ✓</button>
+    </div>
+
+    <!-- Multiple choice -->
+    <div id="mc-area" class="hidden">
+      <div class="card card-static">
+        <span class="tag" id="mc-tag"></span>
+        <div class="card-prompt" id="mc-prompt"></div>
+        <div class="card-term" id="mc-question"></div>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+    </div>
+
+    <div class="next-area hidden" id="next-area">
+      <button class="next-btn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results-screen" class="hidden">
+    <div class="results">
+      <div class="results-score" id="final-score"></div>
+      <div class="results-label" id="final-label"></div>
+      <div class="results-btns">
+        <button class="btn-outline" onclick="showSetup()">New quiz</button>
+        <button class="btn-filled" onclick="startQuiz()">Try again →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+const ALL_TERMS = [
+  // ── FORM ──
+  {term:"Axial Plan",def:"A layout oriented along a straight line; conveys order and authority.",cat:"Form",ex:"Forbidden City; Forum of Trajan"},
+  {term:"Hierarchical Scale",def:"Using size to denote importance; the largest figure is the most powerful.",cat:"Form",ex:"Standard of Ur; Palette of King Narmer; Code of Hammurabi"},
+  {term:"Registers",def:"Horizontal bands used to organize a narrative into distinct layers.",cat:"Form",ex:"Standard of Ur; Last Judgment of Hu-Nefer (Book of the Dead)"},
+  {term:"Isometric Perspective",def:"An elevated viewpoint that avoids a single vanishing point; allows complex storytelling.",cat:"Form",ex:"Night Attack on the Sanjô Palace"},
+  {term:"Simultaneity",def:"The depiction of multiple viewpoints or moments in time within a single image.",cat:"Form",ex:"The Portuguese (Braque); Les Demoiselles d'Avignon (Picasso)"},
+  {term:"Negative Space (Mu)",def:"The empty space around or between subjects; in Zen art it is as important as the subject itself.",cat:"Form",ex:"Ryoan-ji"},
+  {term:"Symmetry / Bilateral Symmetry",def:"Mirror-image balance; represents stability and harmony.",cat:"Form",ex:"Taj Mahal; Great Pyramids; Dome of the Rock"},
+  {term:"Asymmetry",def:"A lack of precise balance; used to create a naturalistic or dynamic feel.",cat:"Form",ex:"Ryoan-ji; Fallingwater (Frank Lloyd Wright)"},
+  {term:"Pyramidal Composition",def:"Arranging figures in a triangle to create visual stability.",cat:"Form",ex:"Las Meninas (Velázquez); School of Athens (Raphael)"},
+  {term:"Ground Line",def:"A baseline on which figures stand in ancient or non-perspective art.",cat:"Form",ex:"Standard of Ur; Palette of King Narmer"},
+  {term:"Chiaroscuro",def:"The use of strong contrasts between light and dark to create three-dimensional volume.",cat:"Form",ex:"Calling of Saint Matthew (Caravaggio); Woman Holding a Balance (Vermeer)"},
+  {term:"Monochromatic",def:"A color scheme using only one hue.",cat:"Form",ex:"The Portuguese (Braque); Summer Trees (Song Su-nam)"},
+  {term:"Tenebrism",def:"A dramatic spotlight effect where a few figures are illuminated against a very dark background.",cat:"Form",ex:"Calling of Saint Matthew (Caravaggio); Self-Portrait with Saskia (Rembrandt)"},
+  {term:"Local Color",def:"The natural color of an object unaffected by light or shadow.",cat:"Form",ex:"Birth of Venus (Botticelli); Madonna and Child with Two Angels (Lippi)"},
+  {term:"Atmospheric Perspective",def:"Creating the illusion of depth by making distant objects paler and bluer.",cat:"Form",ex:"Travelers among Mountains and Streams (Fan Kuan); The Oxbow (Cole)"},
+  {term:"Superimposition",def:"Building new structures directly on top of old ones.",cat:"Form",ex:"Templo Mayor; Great Mosque of Djenné"},
+  {term:"Emaki",def:"A Japanese horizontal handscroll intended to be read in sections.",cat:"Form",ex:"Night Attack on the Sanjô Palace"},
+  {term:"Lapis Lazuli",def:"A rare blue semi-precious stone used as material evidence of wealth and trade.",cat:"Form",ex:"Standard of Ur; Tutankhamun's innermost coffin"},
+  {term:"Kare-sansui",def:"A dry landscape garden.",cat:"Form",ex:"Ryoan-ji"},
+  {term:"Impasto",def:"A thick application of paint where brushstrokes remain visible.",cat:"Form",ex:"The Stone Breakers (Courbet); The Starry Night (van Gogh)"},
+  {term:"Inlay",def:"A technique where one material is set into another to create a pattern.",cat:"Form",ex:"Standard of Ur; Merovingian Looped Fibulae; Basin (Baptistère de St. Louis)"},
+  {term:"Calligraphic Line",def:"A line that varies in thickness and suggests movement or energy.",cat:"Form",ex:"Folio from a Qur'an; White and Red Plum Blossoms (Korin)"},
+  {term:"Mimesis",def:"The imitation of the real world in art.",cat:"Form",ex:"Doryphoros (Polykleitos); Augustus of Prima Porta; Head of a Roman Patrician"},
+  // ── FUNCTION ──
+  {term:"Votive",def:"An object offered in fulfillment of a vow or as a gift to a deity.",cat:"Function",ex:"Statues of Votive Figures (Eshnunna); Jowo Rinpoche (Jokhang Temple)"},
+  {term:"Propaganda",def:"Art used to promote a specific political leader or ideology.",cat:"Function",ex:"Augustus of Prima Porta; Chairman Mao en Route to Anyuan"},
+  {term:"Commemorative",def:"Art created to honor a specific person or historical event.",cat:"Function",ex:"Burghers of Calais (Rodin); Vietnam Veterans Memorial (Maya Lin); Ndop of King Mishe"},
+  {term:"Didactic",def:"Art intended to teach a religious or moral lesson.",cat:"Function",ex:"Sistine Chapel (Michelangelo); Arena Chapel frescoes (Giotto); Golden Haggadah"},
+  {term:"Utility",def:"A functional object (like a bowl or vessel) that also serves an aesthetic purpose.",cat:"Function",ex:"Beaker with Ibex Motifs; David Vases; Ardabil Carpet"},
+  {term:"Funerary",def:"Art related to the dead, burial, or the afterlife.",cat:"Function",ex:"Tutankhamun's innermost coffin; Last Judgment of Hu-Nefer; Terra Cotta Warriors (Qin); Funeral Banner of Lady Dai"},
+  {term:"Sacred vs. Profane",def:"Sacred art is for religious use; profane (or secular) art is for non-religious life.",cat:"Function",ex:"Hagia Sophia (sacred) vs. House of the Vettii (profane/domestic)"},
+  // ── CONTENT ──
+  {term:"Iconography",def:"The study of symbols and their meanings within a work.",cat:"Content",ex:"Tutankhamun's innermost coffin; Virgin of Guadalupe (González); Calling of Saint Matthew"},
+  {term:"Narrative",def:"Art that tells a story, whether sequential or capturing a single moment.",cat:"Content",ex:"Bayeux Tapestry; Night Attack on the Sanjô Palace; Sistine Chapel ceiling"},
+  {term:"Axis Mundi",def:"A center-point that connects heaven and earth.",cat:"Content",ex:"Templo Mayor; Great Stupa at Sanchi; Borobudur Temple"},
+  {term:"Cosmogram",def:"A physical representation or map of the universe.",cat:"Content",ex:"Frontispiece of the Codex Mendoza; Borobudur Temple; Angkor Wat"},
+  {term:"Genre Painting",def:"A scene from everyday life, often depicting lower or middle classes.",cat:"Content",ex:"The Stone Breakers (Courbet); Woman Holding a Balance (Vermeer); The Tête à Tête (Hogarth)"},
+  {term:"Allegory",def:"Using characters or events to represent abstract ideas like Justice or Liberty.",cat:"Content",ex:"Liberty Leading the People (Delacroix); Allegory of Law and Grace (Cranach); Birth of Venus (Botticelli)"},
+  {term:"Self-Reflexivity",def:"When a work of art refers to its own creation or the artist.",cat:"Content",ex:"Las Meninas (Velázquez); Self-Portrait as a Soldier (Kirchner); Self-Portrait (Vigée Le Brun)"},
+  {term:"Portraiture",def:"The representation of a specific person, whether individualized or idealized.",cat:"Content",ex:"Head of a Roman Patrician; Portrait of Sin Sukju; Arnolfini Portrait (van Eyck); Ndop figure (Kuba)"},
+  // ── CONTEXT ──
+  {term:"Patronage",def:"The support (financial or otherwise) given by a person or institution to an artist.",cat:"Context",ex:"Sistine Chapel (Pope Julius II); Taj Mahal (Shah Jahan); Scrovegni Chapel (Enrico Scrovegni)"},
+  {term:"Contextual Evidence",def:"Information from outside the work — history, economics, religion — that helps us understand it.",cat:"Context",ex:"Standard of Ur (Sumerian burial); Alhambra (Nasrid dynasty); Templo Mayor (Aztec cosmology)"},
+  {term:"Wabi-Sabi",def:"The Japanese aesthetic of finding beauty in the imperfect and aged.",cat:"Context",ex:"Ryoan-ji; Raku ceramics"},
+  {term:"Confucianism",def:"A Chinese philosophy emphasizing social hierarchy and order.",cat:"Context",ex:"Forbidden City; Portrait of Sin Sukju"},
+  {term:"Proletariat",def:"The working class; the subject of Realist art.",cat:"Context",ex:"The Stone Breakers (Courbet); The Migration of the Negro (Jacob Lawrence)"},
+  {term:"Realism (19th Century)",def:"An art movement focused on the gritty, unidealized realities of modern life.",cat:"Context",ex:"The Stone Breakers (Courbet); Olympia (Manet); The Burghers of Calais (Rodin)"},
+  {term:"Analytical Cubism",def:"The early phase of Cubism characterized by fragmentation and a monochromatic palette.",cat:"Context",ex:"The Portuguese (Braque); Les Demoiselles d'Avignon (Picasso)"},
+  {term:"Satori",def:"In Zen Buddhism, the state of sudden enlightenment or insight.",cat:"Context",ex:"Ryoan-ji"},
+  {term:"Mandate of Heaven",def:"The belief that a ruler's power is granted by the gods.",cat:"Context",ex:"Forbidden City; Augustus of Prima Porta"},
+  {term:"Historical Narrative",def:"A depiction of a specific event from history.",cat:"Context",ex:"Bayeux Tapestry; Liberty Leading the People (Delacroix); Oath of the Horatii (David)"},
+  {term:"Stylized",def:"Art that represents the world in a non-naturalistic way.",cat:"Context",ex:"Standard of Ur; Statues of Votive Figures (Eshnunna); Tlatilco Female Figurine"},
+  {term:"Naturalism",def:"A style of representation based on accurate observation of the physical world.",cat:"Context",ex:"Doryphoros (Polykleitos); Arnolfini Portrait (van Eyck); Seated Boxer"},
+  // ── MEDIUM ──
+  {term:"Mortise-and-Tenon",def:"A peg-and-hole jointing technique used in megalithic architecture.",cat:"Medium",ex:"Stonehenge"},
+  {term:"Corbel Vaulting",def:"A technique of stepping stones inward to create an arch or dome.",cat:"Medium",ex:"Great Pyramids; Chavín de Huántar"},
+  {term:"Tesserae",def:"The individual tiles that make up a mosaic.",cat:"Medium",ex:"San Vitale (Ravenna); Alexander Mosaic (House of Faun)"},
+  {term:"Twisted Perspective",def:"A convention showing a profile head with frontal eyes or horns.",cat:"Medium",ex:"Great Hall of the Bulls (Lascaux); Palette of King Narmer"},
+  {term:"Repoussé",def:"A metalwork technique in which a design is hammered from the back of a metal sheet.",cat:"Medium",ex:"Maize Cobs (Inka); Sika dwa kofi (Golden Stool, Ashanti)"},
+  {term:"Cloisonné",def:"An enamel technique using wire cells filled with colored glass.",cat:"Medium",ex:"Merovingian Looped Fibulae; Reliquary of Saint Foy"},
+  {term:"Lost-wax Casting",def:"A complex process using a wax model and clay mold to create hollow bronze statues.",cat:"Medium",ex:"Seated Boxer; Shiva as Lord of Dance (Nataraja); Wall Plaque from Oba's Palace (Benin)"},
+  {term:"T'oqapu",def:"Geometric motifs woven into Incan textiles.",cat:"Medium",ex:"All-T'oqapu Tunic (Inka)"},
+  {term:"Buon Fresco",def:"A painting technique in which pigment is applied to wet plaster, becoming permanent.",cat:"Medium",ex:"Sistine Chapel (Michelangelo); Arena Chapel (Giotto); School of Athens (Raphael)"},
+  {term:"Sunken Relief",def:"A relief in which figures are carved into the surface rather than projecting outward.",cat:"Medium",ex:"Akhenaten, Nefertiti & 3 Daughters (House Altar)"},
+  {term:"Hatching",def:"Parallel lines used in printmaking or drawing to create shadow and value.",cat:"Medium",ex:"Adam and Eve (Dürer); Self-Portrait with Saskia (Rembrandt, etching)"},
+  // ── ARCHITECTURE ──
+  {term:"Order (Architecture)",def:"A system of proportions in Classical architecture governing a building's plan, elevation, and decorative system. Major types include Doric, Ionic, Corinthian, Composite, and Tuscan.",cat:"Architecture",ex:"Acropolis/Parthenon; Palazzo Rucellai (Alberti)"},
+  {term:"Doric Order",def:"The simplest Classical order: column with no base, plain capital (echinus + abacus), entablature with metopes and triglyphs.",cat:"Architecture",ex:"Parthenon (Acropolis); Temple of Minerva (Etruscan)"},
+  {term:"Ionic Order",def:"A Classical order with a base, fluted shaft, and a capital with volute scrolls; frieze with sculpted relief.",cat:"Architecture",ex:"Acropolis (Erechtheion); Forum of Trajan"},
+  {term:"Corinthian Order",def:"The most ornate Classical order; capital elaborately decorated with acanthus leaves; cornice with dentils.",cat:"Architecture",ex:"Colosseum (upper story); Pantheon (porch)"},
+  {term:"Composite Order",def:"A combination of Ionic and Corinthian orders; capital combines acanthus leaves with volute scrolls.",cat:"Architecture",ex:"Colosseum; Il Gesù (Rome)"},
+  {term:"Tuscan Order",def:"A variation of Doric with a smooth-surfaced column shaft, a base, a plain architrave, and an undecorated frieze.",cat:"Architecture",ex:"Temple of Minerva (Etruscan, Vulca)"},
+  {term:"Pronaos",def:"The enclosed vestibule of a Greek or Roman temple, found in front of the cella and marked by columns at the entrance.",cat:"Architecture",ex:"Parthenon; Pantheon"},
+  {term:"Cella (Naos)",def:"The principal interior room at the center of a Greek or Roman temple, within which the cult statue was usually housed.",cat:"Architecture",ex:"Parthenon; Temple of Amun-Re"},
+  {term:"Portico",def:"A projecting porch or roof supported by columns, often marking the entrance to a building.",cat:"Architecture",ex:"Pantheon; Mortuary Temple of Hatshepsut; Pazzi Chapel (Brunelleschi)"},
+  {term:"Colonnade",def:"A row of columns supporting a straight lintel or a series of arches.",cat:"Architecture",ex:"Temple of Amun-Re & Hypostyle Hall; Audience Hall of Darius and Xerxes (Persepolis)"},
+  {term:"Pedestal",def:"A platform or base supporting a sculpture or other monument; also the block below the base of a Classical column.",cat:"Architecture",ex:"Augustus of Prima Porta; George Washington (Houdon)"},
+  {term:"Pilaster",def:"An engaged, rectangular column-like element attached to a wall, used for decoration.",cat:"Architecture",ex:"Palazzo Rucellai (Alberti); Il Gesù facade"},
+  {term:"Arcade",def:"A series of arches carried by columns or piers. In a blind arcade, the arches are decorative.",cat:"Architecture",ex:"Colosseum; Santa Sabina; Great Mosque of Córdoba"},
+  {term:"Engaged Column",def:"A column attached to or partially embedded in a wall, rather than free-standing.",cat:"Architecture",ex:"Colosseum; San Carlo alle Quattro Fontane (Borromini)"},
+  {term:"Hypostyle Hall",def:"A large interior room characterized by many closely spaced columns that support its roof.",cat:"Architecture",ex:"Temple of Amun-Re & Hypostyle Hall (Karnak); Audience Hall of Darius and Xerxes"},
+  {term:"Historiated Capital",def:"A column capital decorated with a figurative composition or narrative scenes.",cat:"Architecture",ex:"Church of Sainte-Foy (Conques); Chartres Cathedral"},
+  {term:"Fluted Column",def:"A column shaft with evenly spaced, rounded parallel vertical grooves (flutes) incised along its length.",cat:"Architecture",ex:"Parthenon; Audience Hall of Darius and Xerxes"},
+  {term:"Corbeled Arch",def:"An arch formed by courses of stones, each projecting beyond the lower course until the space is enclosed; finished with a capstone.",cat:"Architecture",ex:"Great Pyramids; Mesa Verde cliff dwellings"},
+  {term:"Horseshoe Arch",def:"An arch of more than a half-circle; typical of western Islamic architecture.",cat:"Architecture",ex:"Great Mosque of Córdoba; Alhambra"},
+  {term:"Round Arch",def:"An arch that displaces its weight along curving sides, transmitting it to adjacent supports such as columns or piers.",cat:"Architecture",ex:"Santa Sabina; Colosseum; Pantheon"},
+  {term:"Gothic (Pointed) Arch",def:"A sharply pointed arch formed by two curves meeting at a point; characteristic of Gothic architecture.",cat:"Architecture",ex:"Chartres Cathedral; Alhambra"},
+  {term:"Relieving Arch",def:"An arch built into a heavy wall just above a post-and-lintel structure to help transfer the load to the side walls.",cat:"Architecture",ex:"White Temple Ziggurat (Uruk); Great Pyramids"},
+  {term:"Transverse Arch",def:"An arch that connects the wall piers on both sides of an interior space, up and over a stone vault.",cat:"Architecture",ex:"Church of Sainte-Foy (Conques); Chartres Cathedral"},
+  // ── CHURCH ──
+  {term:"Choir",def:"The part of a church reserved for clergy or monks, located between the transept crossing and the apse, fitted with stalls.",cat:"Church",ex:"Chartres Cathedral; Church of Sainte-Foy (Conques)"},
+  {term:"Tympanum",def:"The area over a door enclosed by an arch and a lintel in medieval architecture, often decorated with sculpture.",cat:"Church",ex:"Church of Sainte-Foy (Conques); Chartres Cathedral"},
+  {term:"Transept",def:"The arm of a cruciform church perpendicular to the nave. Where nave and transept intersect is called the crossing.",cat:"Church",ex:"Chartres Cathedral; Church of Sainte-Foy; Santa Sabina"},
+  {term:"Apse",def:"A large semicircular or polygonal vaulted recess at the east end of a Christian church, usually containing the altar.",cat:"Church",ex:"Santa Sabina; San Vitale (Ravenna); Chartres Cathedral"},
+  {term:"Nave",def:"The central space of a church, usually two or three stories high and flanked by aisles.",cat:"Church",ex:"Chartres Cathedral; Church of Sainte-Foy; Santa Sabina"},
+  {term:"Aisle",def:"The passage running parallel to the nave of a church, separated by a row of columns or piers.",cat:"Church",ex:"Santa Sabina; Chartres Cathedral; Church of Sainte-Foy"},
+  {term:"Narthex",def:"The vestibule or entrance porch at the west end of a church, preceding the nave.",cat:"Church",ex:"Santa Sabina; San Vitale (Ravenna); Hagia Sophia"},
+  {term:"Ambulatory",def:"The passage (walkway) around the apse in a church, allowing circulation behind the altar.",cat:"Church",ex:"Church of Sainte-Foy (Conques); Chartres Cathedral"},
+  {term:"Radiating Chapels",def:"Small chapels arranged in a semicircle around the ambulatory of a Romanesque or Gothic church for pilgrims to venerate relics.",cat:"Church",ex:"Church of Sainte-Foy (Conques); Chartres Cathedral"},
+  {term:"Basilican Plan",def:"A rectangular church plan with a long nave, side aisles, and an apse at one end, derived from Roman basilicas.",cat:"Church",ex:"Santa Sabina (Rome); San Vitale (Ravenna)"},
+  {term:"Cruciform Plan",def:"A cross-shaped church plan formed when a transept intersects the nave.",cat:"Church",ex:"Chartres Cathedral; Church of Sainte-Foy; Hagia Sophia"},
+  {term:"Barrel (Tunnel) Vault",def:"An elongated semicircular vault shaped like a half-cylinder, used to roof an interior space.",cat:"Church",ex:"Church of Sainte-Foy (Conques); Pantheon (entry porch)"},
+  {term:"Groin (Cross) Vault",def:"A vault created by the intersection of two barrel vaults of equal size, producing four compartments.",cat:"Church",ex:"Colosseum; Catacomb of Priscilla; Chartres Cathedral"},
+  {term:"Fan Vault",def:"A vault in which ribs spread out like a fan from a single springing point; characteristic of English Perpendicular Gothic.",cat:"Church",ex:"King's College Chapel, Cambridge (not on AP 250, but compare with Chartres rib vaulting)"},
+  // ── GREEK POTTERY ──
+  {term:"Krater",def:"A large ancient Greek vessel for mixing wine and water. Subtypes: calyx krater (bell-shaped) and volute krater (scroll handles).",cat:"Greek Pottery",ex:"Niobides Krater (Niobid Painter, c. 460–450 BCE)"},
+  {term:"Kylix",def:"A shallow ancient Greek drinking cup with a wide mouth and small handles near the rim.",cat:"Greek Pottery",ex:"Used at Greek symposia; related to vessels depicted on Athenian agora"},
+  {term:"Red-figure Technique",def:"Ancient Greek ceramic decoration with red clay-colored figures on a black background; details drawn rather than engraved.",cat:"Greek Pottery",ex:"Niobides Krater (Niobid Painter); vessels from the Athenian agora"},
+  {term:"Black-figure Technique",def:"Ancient Greek ceramic decoration with black figures on a red clay ground; details incised through the black slip.",cat:"Greek Pottery",ex:"Beaker with Ibex Motifs (Susa); earlier Athenian pottery tradition"},
+  // ── MOSQUE ──
+  {term:"Minaret",def:"A tower on or near a mosque from which Muslims are called to prayer five times a day.",cat:"Mosque",ex:"Great Mosque of Córdoba; Mosque of Selim II (Sinan); Great Mosque of Djenné"},
+  {term:"Qibla",def:"The mosque wall oriented toward Mecca, indicated by the mihrab.",cat:"Mosque",ex:"Great Mosque of Córdoba; Great Mosque (Masjid-e Jameh, Isfahan); Mosque of Selim II"},
+  {term:"Mihrab",def:"A recess or niche in the qibla wall of a mosque indicating the direction of Mecca.",cat:"Mosque",ex:"Great Mosque of Córdoba; Great Mosque of Djenné; Mosque of Selim II (Sinan)"},
+  {term:"Minbar",def:"A high platform or pulpit in a mosque, used for delivering the Friday sermon.",cat:"Mosque",ex:"Great Mosque of Córdoba; Mosque of Selim II (Sinan, Edirne)"},
+  {term:"Muqarnas",def:"In Islamic architecture, niche-like components stacked in tiers to mark the transition between flat and rounded surfaces.",cat:"Mosque",ex:"Alhambra (Granada); Great Mosque (Masjid-e Jameh, Isfahan)"},
+  // ── WINDOWS ──
+  {term:"Rose Window",def:"A large round window filled with stained glass set into tracery patterns; found on the façades of Gothic churches.",cat:"Windows",ex:"Chartres Cathedral"},
+  {term:"Trefoil",def:"An ornamental design of three rounded lobes; common in Gothic tracery.",cat:"Windows",ex:"Chartres Cathedral; Church of Sainte-Foy"},
+  {term:"Quatrefoil",def:"A four-lobed decorative pattern common in Gothic art and architecture, often used in window tracery.",cat:"Windows",ex:"Chartres Cathedral; Palace of Westminster (Barry & Pugin)"},
+  {term:"Ribbon Windows",def:"Horizontal bands of windows extending across the full width of a building façade, characteristic of International Style modernism.",cat:"Windows",ex:"Villa Savoye (Le Corbusier); Seagram Building (Mies van der Rohe)"},
+  {term:"Clerestory",def:"The topmost zone of a church wall with windows above the aisle roofs, providing direct light into the nave.",cat:"Windows",ex:"Chartres Cathedral; Temple of Amun-Re & Hypostyle Hall; Santa Sabina"},
+  {term:"Plate Tracery",def:"An early form of Gothic window tracery in which openings are cut through a solid wall of stone.",cat:"Windows",ex:"Early Chartres Cathedral windows; Church of Sainte-Foy"},
+  {term:"Bar Tracery",def:"Gothic window tracery in which slender stone mullions divide the window space into decorative patterns.",cat:"Windows",ex:"Chartres Cathedral (High Gothic); Alhambra (adapted Islamic version)"},
+];
+
+const CATS = ["Form","Function","Content","Context","Medium","Architecture","Church","Greek Pottery","Mosque","Windows"];
+let mode = "mc";
+let activeFilters = new Set(CATS);
+let deck = [], qi = 0, correct = 0, flipped = false, answered = false;
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("mode-mc").className = "mode-btn" + (m==="mc"?" active":"");
+  document.getElementById("mode-fc").className = "mode-btn" + (m==="fc"?" active":"");
+}
+
+function buildFilters() {
+  const row = document.getElementById("filter-row");
+  CATS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "filter-btn active";
+    b.textContent = c;
+    b.onclick = () => {
+      if (activeFilters.has(c)) {
+        if (activeFilters.size === 1) return;
+        activeFilters.delete(c);
+        b.className = "filter-btn";
+      } else {
+        activeFilters.add(c);
+        b.className = "filter-btn active";
+      }
+    };
+    row.appendChild(b);
+  });
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function show(id) { document.getElementById(id).classList.remove("hidden"); }
+function hide(id) { document.getElementById(id).classList.add("hidden"); }
+
+function startQuiz() {
+  deck = shuffle(ALL_TERMS.filter(t => activeFilters.has(t.cat)));
+  qi = 0; correct = 0;
+  hide("setup-screen"); hide("results-screen");
+  show("quiz-screen");
+  loadQuestion();
+}
+
+function getWrongOptions(q, count) {
+  // Prioritise same-category terms as distractors; pad with cross-category if needed
+  const sameCat = shuffle(ALL_TERMS.filter(t => t.term !== q.term && t.cat === q.cat));
+  const otherCat = shuffle(ALL_TERMS.filter(t => t.term !== q.term && t.cat !== q.cat));
+  // Aim for at least 2 from same category
+  const fromSame = sameCat.slice(0, Math.min(2, sameCat.length));
+  const remaining = count - fromSame.length;
+  const fromOther = otherCat.slice(0, remaining);
+  return shuffle([...fromSame, ...fromOther]).slice(0, count);
+}
+
+function loadQuestion() {
+  answered = false; flipped = false;
+  const total = deck.length;
+  document.getElementById("q-counter").textContent = `${qi+1} / ${total}`;
+  document.getElementById("score-display").textContent = `Score: ${correct}`;
+  document.getElementById("progress-fill").style.width = `${(qi/total)*100}%`;
+  hide("next-area");
+
+  const q = deck[qi];
+
+  if (mode === "fc") {
+    show("fc-card");
+    hide("mc-area");
+    hide("fc-controls");
+    const tag = document.getElementById("fc-tag");
+    tag.className = "tag tag-" + q.cat.replace(/ /g,"-");
+    tag.textContent = q.cat;
+    document.getElementById("fc-front").textContent = q.term;
+    const defText = q.ex ? `${q.def} (e.g., ${q.ex})` : q.def;
+    document.getElementById("fc-back").textContent = defText;
+    document.getElementById("fc-back").classList.add("hidden");
+    const hint = document.getElementById("fc-hint");
+    hint.classList.remove("hidden");
+    hint.textContent = "tap to reveal definition";
+  } else {
+    hide("fc-card");
+    show("mc-area");
+    hide("fc-controls");
+    const tag = document.getElementById("mc-tag");
+    tag.className = "tag tag-" + q.cat.replace(/ /g,"-");
+    tag.textContent = q.cat;
+
+    const showTerm = Math.random() > 0.5;
+    const grid = document.getElementById("options-grid");
+    grid.innerHTML = "";
+
+    if (showTerm) {
+      document.getElementById("mc-prompt").textContent = "What does this term mean?";
+      document.getElementById("mc-question").textContent = q.term;
+      const wrong = getWrongOptions(q, 3);
+      shuffle([q, ...wrong]).forEach(ch => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        const txt = ch.def.length > 95 ? ch.def.slice(0,92)+"…" : ch.def;
+        b.textContent = txt;
+        b.onclick = () => mcAnswer(b, ch.term === q.term, q, "def");
+        grid.appendChild(b);
+      });
+    } else {
+      document.getElementById("mc-prompt").textContent = "Which term matches this definition?";
+      const defText = q.ex ? `${q.def} (e.g., ${q.ex})` : q.def;
+      document.getElementById("mc-question").textContent = defText;
+      const wrong = getWrongOptions(q, 3);
+      shuffle([q, ...wrong]).forEach(ch => {
+        const b = document.createElement("button");
+        b.className = "opt-btn";
+        b.textContent = ch.term;
+        b.onclick = () => mcAnswer(b, ch.term === q.term, q, "term");
+        grid.appendChild(b);
+      });
+    }
+  }
+}
+
+function mcAnswer(btn, isCorrect, q, answerMode) {
+  if (answered) return;
+  answered = true;
+  if (isCorrect) {
+    correct++;
+    btn.className = "opt-btn correct";
+  } else {
+    btn.className = "opt-btn wrong";
+    document.querySelectorAll(".opt-btn").forEach(b => {
+      if (answerMode === "term" && b.textContent === q.term) b.className = "opt-btn reveal";
+      if (answerMode === "def" && q.def.startsWith(b.textContent.replace("…",""))) b.className = "opt-btn reveal";
+    });
+  }
+  document.querySelectorAll(".opt-btn").forEach(b => b.disabled = true);
+  document.getElementById("score-display").textContent = `Score: ${correct}`;
+  show("next-area");
+}
+
+function flipCard() {
+  if (flipped) return;
+  flipped = true;
+  document.getElementById("fc-back").classList.remove("hidden");
+  document.getElementById("fc-hint").classList.add("hidden");
+  show("fc-controls");
+}
+
+function fcAnswer(got) {
+  if (got) correct++;
+  document.getElementById("score-display").textContent = `Score: ${correct}`;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  qi++;
+  if (qi >= deck.length) { endQuiz(); return; }
+  loadQuestion();
+}
+
+function endQuiz() {
+  hide("quiz-screen");
+  show("results-screen");
+  const pct = deck.length ? Math.round((correct/deck.length)*100) : 0;
+  document.getElementById("final-score").textContent = `${correct} / ${deck.length}`;
+  const label = pct >= 90 ? "Excellent — exam ready!" : pct >= 70 ? "Good work — keep reviewing." : "Keep practicing — you've got this.";
+  document.getElementById("final-label").textContent = label;
+}
+
+function showSetup() {
+  hide("results-screen");
+  show("setup-screen");
+}
+
+buildFilters();
+</script>
+</body>
+</html>
